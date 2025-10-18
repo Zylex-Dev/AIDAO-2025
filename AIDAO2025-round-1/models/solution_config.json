@@ -1,0 +1,11 @@
+{
+  "description": "Final sollution",
+  "ewm_weight": 0.85,
+  "ml_weight": 0.15,
+  "ewm_weights": {
+    "E_mu_Z_quad_ewm": 0.7,
+    "E_mu_Z_ewm_l6": 0.3
+  },
+  "ema_alpha": 0.32,
+  "f_ec": 1.135
+}

@@ -1,0 +1,95 @@
+{
+  "version": "V18.1",
+  "target_rows": 2000,
+  "target_blocks": {
+    "start": {
+      "block_id": 1489460492,
+      "frame_idx": 99
+    },
+    "end": {
+      "block_id": 1840064900,
+      "frame_idx": 101
+    }
+  },
+  "models": {
+    "xgboost": {
+      "n_estimators": 1000,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "lightgbm": {
+      "n_estimators": 1000,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "random_state": 42,
+      "n_jobs": 1,
+      "deterministic": true
+    },
+    "random_forest": {
+      "n_estimators": 500,
+      "max_depth": 10,
+      "min_samples_split": 5,
+      "min_samples_leaf": 2,
+      "random_state": 42,
+      "n_jobs": 1
+    }
+  },
+  "ensemble_weights": {
+    "ewm_weight": 0.85,
+    "ml_weight": 0.15,
+    "ewm_components": {
+      "E_mu_Z_quad_ewm": 0.7,
+      "E_mu_Z_ewm_l6": 0.3
+    }
+  },
+  "parameters": {
+    "ema_alpha": 0.32,
+    "f_ec": 1.135,
+    "R_range": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+    ],
+    "frame_length": 32000,
+    "sp_count": 4800
+  },
+  "train_test_split": {
+    "train_size": 262893,
+    "test_size": 65724,
+    "split_ratio": 0.8
+  },
+  "num_features": 69,
+  "feature_engineering": {
+    "lag_features": [
+      1,
+      2,
+      3,
+      5,
+      10
+    ],
+    "rolling_windows": [
+      5,
+      10,
+      20
+    ],
+    "ewm_spans": [
+      8,
+      10,
+      12,
+      15
+    ],
+    "ewm_levels": 6
+  }
+}
